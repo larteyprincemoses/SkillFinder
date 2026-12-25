@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillFinder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#home">Skill<span>Finder</span></a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#people">Find People</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="join" href="#join">Offer Your Skill</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">YOUR LOCAL SKILLS DIRECTORY</p>
+      <h1>Find Skilled People <span>Right Around You.</span></h1>
+      <p>Need a carpenter, a drummer or a tailor? Discover skilled people in your area and connect with them directly.</p>
+
+      <form class="search">
+        <div>
+          <label for="skill">What skill do you need?</label>
+          <input id="skill" type="search" placeholder="e.g. Plumber, Drummer">
+        </div>
+        <div>
+          <label for="place">Where do you need it?</label>
+          <input id="place" type="text" placeholder="e.g. Madina, Accra">
+        </div>
+        <button type="submit">Find People</button>
+      </form>
+    </section>
+
+    <section id="people">
+      <div class="categories">
+        <button type="button">All</button>
+        <button type="button">Home repairs</button>
+        <button type="button">Music and events</button>
+        <button type="button">Fashion and beauty</button>
+        <button type="button">Learning</button>
+        <button type="button">Tech</button>
+      </div>
+
+      <p id="message" role="status"></p>
+
+      <div class="cards">
+        <article class="card" data-category="Home repairs" data-town="madina accra" data-lat="5.683" data-lng="-0.166">
+          <h2>Kofi (sample)</h2>
+          <p>Carpenter · Madina</p>
+        </article>
+        <article class="card" data-category="Music and events" data-town="osu accra" data-lat="5.556" data-lng="-0.182">
+          <h2>Esi (sample)</h2>
+          <p>Keyboardist · Osu</p>
+        </article>
+        <article class="card" data-category="Fashion and beauty" data-town="tesano accra" data-lat="5.601" data-lng="-0.232">
+          <h2>Abena (sample)</h2>
+          <p>Tailor · Tesano</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Local skills. Right around you.</h2>
+      <p>SkillFinder helps you discover and connect with skilled people in your community.</p>
+    </section>
+
+    <section class="about" id="join">
+      <h2>Offer your skill</h2>
+      <p>Registration is coming soon.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

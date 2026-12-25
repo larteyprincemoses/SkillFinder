@@ -1,0 +1,54 @@
+/* Colours */
+:root {
+  --navy: #16324F;
+  --teal: #0F766E;
+  --orange: #F4B942;
+  --white: #FFFFFF;
+  --grey: #F7F9FC;
+  --charcoal: #1F2937;
+}
+
+/* Whole page */
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: var(--grey); color: var(--charcoal); line-height: 1.6; }
+
+/* Top bar */
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 7%; background: var(--white); border-bottom: 1px solid #e5e7eb; }
+.topbar a { text-decoration: none; color: var(--charcoal); }
+.topbar .logo { font-size: 26px; font-weight: bold; color: var(--navy); }
+.logo span { color: var(--teal); }
+nav { display: flex; gap: 28px; }
+.topbar .join { background: var(--teal); color: var(--white); padding: 9px 20px; border-radius: 6px; }
+
+/* Hero */
+.hero { text-align: center; padding: 64px 16px; }
+.eyebrow { color: var(--teal); font-weight: bold; letter-spacing: 2px; font-size: 14px; }
+h1 { color: var(--navy); font-size: clamp(30px, 6vw, 48px); line-height: 1.2; margin: 12px 0; }
+h1 span { display: block; color: var(--teal); }
+.hero > p { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* Search box */
+.search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; max-width: 900px; margin: 32px auto 0; padding: 24px; background: var(--white); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); text-align: left; }
+.search div { flex: 1 1 240px; }
+label { font-weight: bold; }
+input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; }
+.search button { background: var(--orange); color: var(--navy); border: 0; border-radius: 6px; padding: 14px 20px; font-weight: bold; cursor: pointer; }
+
+/* Categories and cards */
+#people { max-width: 900px; margin: auto; padding: 0 16px; }
+.categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.categories button { background: var(--white); color: var(--teal); border: 2px solid var(--teal); border-radius: 20px; padding: 8px 14px; cursor: pointer; }
+.categories button:hover { background: var(--teal); color: var(--white); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
+.card { background: var(--white); padding: 18px; border-radius: 10px; border-left: 6px solid var(--orange); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.card h2 { margin: 0; font-size: 18px; color: var(--navy); }
+
+/* Bottom sections */
+.about { text-align: center; padding: 56px 16px; }
+.about h2 { color: var(--navy); }
+
+/* Keyboard focus */
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+#message { text-align: center; }
