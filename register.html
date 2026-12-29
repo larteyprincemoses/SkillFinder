@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer Your Skill | SkillFinder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html#home">Skill<span>Finder</span></a>
+    <nav aria-label="Main">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#people">Find People</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <a class="join" href="register.html">Offer Your Skill</a>
+  </header>
+
+  <main class="form-page">
+    <h1>Offer Your Skill</h1>
+    <p>Fill in your details so people can find you. All fields are required.</p>
+
+    <form id="register" class="form-card">
+      <label for="name">Full name</label>
+      <input id="name" type="text" required minlength="3" autocomplete="name">
+
+      <label for="phone">Phone number (10 digits)</label>
+      <input id="phone" type="tel" required pattern="0[0-9]{9}" placeholder="0XXXXXXXXX" autocomplete="tel">
+
+      <label for="skill">Your skill</label>
+      <input id="skill" type="text" required placeholder="e.g. Carpenter">
+
+      <label for="category">Category</label>
+      <select id="category" required>
+        <option value="">Choose one</option>
+        <option>Home repairs</option>
+        <option>Music and events</option>
+        <option>Fashion and beauty</option>
+        <option>Learning</option>
+        <option>Tech</option>
+      </select>
+
+      <label for="town">Town or area</label>
+      <input id="town" type="text" required placeholder="e.g. Madina">
+
+      <button type="button" id="locate">Use my current location (optional)</button>
+      <p id="location-status" role="status"></p>
+
+      <label for="about">About your work</label>
+      <textarea id="about" required maxlength="300" rows="4"></textarea>
+
+      <label class="consent"><input id="consent" type="checkbox" required> I agree that my name, phone number, skill and area will be shown to the public.</label>
+
+      <button type="submit">Register</button>
+      <p id="result" role="status"></p>
+    </form>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>

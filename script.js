@@ -45,6 +45,8 @@ function sortByNearest() {
     const lat = position.coords.latitude;
     const lng = position.coords.longitude;
     const far = function (card) {
+      // People without a saved location go to the end
+      if (!card.dataset.lat) return 100000;
       return distance(lat, lng, Number(card.dataset.lat), Number(card.dataset.lng));
     };
     cards.sort(function (a, b) { return far(a) - far(b); });
@@ -73,3 +75,47 @@ buttons.forEach(function (button) {
     filterCards();
   });
 });
+
+// 6. Load approved people from the database
+function addCard(person) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.category = person.category;
+  card.dataset.town = person.town.toLowerCase();
+  if (person.lat !== null) {
+    card.dataset.lat = person.lat;
+    card.dataset.lng = person.lng;
+  }
+
+  // textContent keeps typed text from running as code
+  const add = function (tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    card.appendChild(element);
+    return element;
+  };
+  add('h2', person.name);
+  add('p', person.skill + ' · ' + person.town);
+  add('p', person.about);
+  add('a', 'Call ' + person.phone).href = 'tel:' + person.phone;
+
+  list.appendChild(card);
+  cards.push(card);
+}
+
+async function loadPeople() {
+  try {
+    const response = await fetch(SUPABASE_URL + '/rest/v1/providers?select=*', {
+      headers: { apikey: SUPABASE_KEY }
+    });
+    if (!response.ok) throw new Error('Status ' + response.status);
+    const people = await response.json();
+    people.forEach(addCard);
+    filterCards();
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'Could not load people. Check your internet.';
+  }
+}
+
+loadPeople();

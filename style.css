@@ -52,3 +52,22 @@ input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6p
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
 #message { text-align: center; }
+
+/* Registration form */
+.panel { max-width: 480px; margin: 32px auto; padding: 24px; background: var(--white); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 8px; }
+.panel h1 { font-size: 28px; }
+select { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; background: var(--white); }
+.panel button { padding: 12px; border-radius: 6px; border: 2px solid var(--teal); background: var(--white); color: var(--teal); cursor: pointer; font-weight: bold; }
+.panel button[type="submit"] { background: var(--teal); color: var(--white); }
+.check { font-weight: normal; }
+.check input { width: auto; }
+
+/* Registration page */
+.form-page { max-width: 520px; margin: auto; padding: 32px 16px; }
+.form-page h1 { font-size: 30px; }
+.form-card { display: grid; gap: 8px; background: var(--white); padding: 24px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+select, textarea { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; background: var(--white); }
+.consent { display: flex; gap: 10px; font-weight: normal; }
+.consent input { width: auto; }
+.form-card button { background: var(--orange); color: var(--navy); border: 0; border-radius: 6px; padding: 14px; font-weight: bold; cursor: pointer; }
+.form-card #locate { background: var(--white); color: var(--teal); border: 2px solid var(--teal); }
